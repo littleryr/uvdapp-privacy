@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-v15ptew8bq14m3SE8pXSwWffsJcn/5lfSF69HYJGd5k='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>UVDApp · Privacy Policy</title>
+<style>
+:root{--paper:#fff;--ink:#1e1b29;--body:#464354;--muted:#666178;--line:#e6e3ee;--brand:#6244a0;--tint:#f4f0fc}
+@media(prefers-color-scheme:dark){:root{--paper:#17161e;--ink:#f8f7fb;--body:#d5d2df;--muted:#b6b2c8;--line:#363343;--brand:#c4aaff;--tint:#292339}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.75 system-ui,sans-serif;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+.bar,main{max-width:72rem;padding-inline:clamp(1.25rem,5vw,3rem);margin:auto}
+.bar{display:flex;align-items:center;gap:.68rem;min-height:4.65rem;font-size:1.28rem;font-weight:750;letter-spacing:-.04em}
+main{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,2.8fr);gap:clamp(2rem,6vw,5rem);padding-block:clamp(2rem,6vw,4rem) 5rem}
+nav{position:sticky;top:2rem;align-self:start;max-height:calc(100vh - 4rem);overflow:auto;font-size:.94rem;line-height:1.45}
+nav strong{display:block;padding:0 .85rem .85rem;color:var(--muted);font-size:.89rem}
+a{color:var(--brand);text-underline-offset:.22em}
+nav a{display:block;text-decoration:none;color:var(--body);padding:.62rem .85rem;border-left:2px solid var(--line)}
+nav a:hover,nav a:focus-visible{color:var(--brand);background:var(--tint);border-color:var(--brand)}
+h1,h2{margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.35rem);letter-spacing:-.04em}
+h2{font-size:1.46rem;margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line);scroll-margin-top:1.4rem;letter-spacing:-.02em}
+h2:target{color:var(--brand)}
+p{margin:1rem 0 0;color:var(--body)}
+h1+p{margin:.65rem 0 1.6rem;font-size:.94rem;color:var(--brand);font-weight:600}
+h1+p+p+p{padding:1rem 1.2rem;background:var(--tint);color:var(--ink);border-radius:.85rem}
+#contact-us+p{margin-bottom:2rem}
+.shortcut{margin-left:auto;font-size:.97rem;font-weight:550;letter-spacing:0}
+@media(max-width:47rem){main{display:block}nav{display:none}h2{font-size:1.28rem}}
+@media print{main{display:block}nav,.shortcut,article>a{display:none}h2{break-after:avoid}body{font-size:11pt}}
+</style>
+</head>
+<body id="top">
+<header><div class="bar">
+UVDApp
+<a class="shortcut" href="./en.html#contact-us">Contact us</a>
+</div></header>
+<main>
+<nav aria-label="Contents" hidden>
+<strong>On this page</strong>
+</nav>
+<article>
+<h1>Privacy Policy</h1>
+<p id="fallback"><a href="./en.html">Read the full UVDApp privacy policy</a></p>
+<a href="#top" hidden>Back to top</a>
+</article>
+</main>
+<script>
+async function showPolicy() {
+    const response = await fetch('./en.html', {cache: 'no-cache', credentials: 'omit'});
+    if (!response.ok) return;
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const source = doc.querySelector('article[lang="en"]');
+    if (!source || !source.querySelector('h2#contact-us')) return;
+    const body = document.createDocumentFragment();
+    const links = document.createDocumentFragment();
+    for (const node of source.children) {
+        if (!node.matches('p, h2')) return;
+        const item = document.createElement(node.localName);
+        item.textContent = node.textContent;
+        if (node.localName === 'h2') {
+            if (!/^[a-z0-9-]+$/.test(node.id)) return;
+            item.id = node.id;
+            const link = document.createElement('a');
+            link.href = '#' + node.id;
+            link.textContent = node.textContent;
+            links.append(link);
+        }
+        body.append(item);
+    }
+    const nav = document.querySelector('nav');
+    nav.append(links);
+    nav.hidden = false;
+    document.querySelector('.shortcut').href = '#contact-us';
+    document.getElementById('fallback').replaceWith(body);
+    document.querySelector('article > a').hidden = false;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+if (location.protocol === 'file:') {
+    location.replace('./en.html' + location.hash);
+} else {
+    showPolicy().catch(() => {
+        // The direct policy link stays visible when the request fails.
+    });
+}
+</script>
+</body>
+</html>
